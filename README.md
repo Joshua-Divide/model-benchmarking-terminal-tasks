@@ -8,7 +8,6 @@ The task set is organized as self-contained repair tasks. Each task provides a b
 
 - `current_tasks/` contains 75 task directories.
 - `current_tasks/*.zip` contains 75 upload-ready task archives. Each archive has the task directory as its top-level entry.
-- `TASK_AUTHORING_GUIDE.md` documents the task authoring rules used for this collection.
 
 ## Task Layout
 
