@@ -1,0 +1,28 @@
+# harbor-task seismology-phase-picker
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "scientific-computing"
+tags = ["python", "seismology", "signal-processing", "json", "bugfix"]
+difficulty_explanation = "Correct behavior depends on exact STA/LTA window placement, separate vertical and horizontal characteristic functions, S-pick eligibility relative to the P pick, zero-LTA handling, polarity classification, and deterministic per-station ordering. Naive max-amplitude or whole-window averages fail multiple realistic cases."
+solution_explanation = "Validate station/channel data, convert timing windows to samples, compute causal STA/LTA ratios from vertical and horizontal characteristic functions, pick the first P trigger and first S trigger after the configured delay, classify polarity, and emit rounded metrics and picks."
+verification_explanation = "The verifier uses system-wide Python and black-box CLI tests for P/S detection, polarity, S-after-P delay, no-S-without-P behavior, zero-LTA pulses, metrics, station ordering, duplicate ids, bad config, and malformed channel arrays."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

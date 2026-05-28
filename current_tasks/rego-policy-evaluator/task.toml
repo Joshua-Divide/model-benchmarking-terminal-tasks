@@ -1,0 +1,28 @@
+# harbor-task rego-policy-evaluator
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "policy"
+tags = ["python", "rego", "policy", "json", "bugfix"]
+difficulty_explanation = "Path resolution distinguishes missing-segment undefined from explicit-false, the seven operators each interpret undefined inputs differently, partial_set rules dedupe and sort across multiple firings, and boolean rules combine via OR while partial_set rules combine via union — and a name shared between the two kinds has to be detected and the name dropped from the output."
+solution_explanation = "Walk every rule, evaluating each body condition by resolving the path against input/data and applying the operator; collapse rules by name and kind, then for boolean OR the fires (defaulting to the declared default or false), for partial_set union the value_paths across firing rules and emit sorted-deduped lists; flag kind_collision when the same name occurs under both kinds and omit it from evaluations."
+verification_explanation = "Pytest covers the schema, a single boolean fire, a single body-false case using default, OR semantics across two boolean rules sharing a name, partial_set union with deduplication, in_set and exists operators, undefined-path producing false rather than an error, regex_match on a string, invalid_op error emission, kind_collision dropping the name from evaluations, and missing-rule default behavior."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

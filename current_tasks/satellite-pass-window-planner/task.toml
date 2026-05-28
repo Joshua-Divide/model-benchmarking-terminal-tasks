@@ -1,0 +1,28 @@
+# harbor-task satellite-pass-window-planner
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "scientific-computing"
+tags = ["python", "satellite", "time-series", "scheduling", "bugfix"]
+difficulty_explanation = "The planner must derive contact windows from discrete elevation samples using linear threshold crossings, merge small gaps, filter by duration, carry peak metadata, and report site conflicts deterministically across satellites."
+solution_explanation = "Group samples by site and satellite, interpolate threshold entry and exit times against each site's minimum elevation, merge nearby windows, filter short windows, then sort passes and compute overlap conflicts."
+verification_explanation = "Pytest invokes the system-wide Python CLI and validates threshold interpolation, exact-on-threshold samples, below-horizon filtering, per-site thresholds, merge gaps, duration filtering, peak metadata, conflict overlap seconds, sorting, malformed timestamps, and output schema."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

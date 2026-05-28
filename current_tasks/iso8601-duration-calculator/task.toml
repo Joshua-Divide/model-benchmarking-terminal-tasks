@@ -1,0 +1,28 @@
+# harbor-task iso8601-duration-calculator
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "datetime"
+tags = ["python", "iso8601", "duration", "calendar-arithmetic", "json", "bugfix"]
+difficulty_explanation = "The duration grammar overloads M to mean either months (before T) or minutes (after T), calendar arithmetic for months has to clamp invalid resulting days to the last of the month, and the compare operator must classify durations as pure-time or calendar-bearing before deciding whether numeric comparison is even legal."
+solution_explanation = "Tokenize the duration by walking the string with a date/time-mode split at T, build a per-unit dict, then for add/subtract apply year and month to the calendar fields with end-of-month clamping followed by week/day/hour/minute/second straight arithmetic on the datetime; for compare classify pure-time vs calendar-bearing and either reduce to seconds for the numeric comparison or short-circuit to incomparable."
+verification_explanation = "Pytest covers the schema, a simple PT1H add, a P1D add against a fixed anchor, P1M from Jan 31 clamping to Feb 28/29, subtract symmetric clamp from Mar 31, a pure-time compare PT24H vs P1D, a compare with one calendar duration returning incomparable, invalid_duration emission on a malformed string, invalid_anchor emission, unknown_op emission, the M-ambiguity between months and minutes via PT1M vs P1M, and the results ordering matching operations ordering."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

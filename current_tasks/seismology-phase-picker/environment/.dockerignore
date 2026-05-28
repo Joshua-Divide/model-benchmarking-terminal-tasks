@@ -1,0 +1,4 @@
+tests/
+solution/
+*.pyc
+__pycache__/

@@ -1,0 +1,28 @@
+# harbor-task lvm-thinpool-planner
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "storage"
+tags = ["python", "lvm", "thin-provisioning", "json", "bugfix"]
+difficulty_explanation = "Five distinct error modes interact with three overcommit policies: a snapshot does not bump the provisioned total but still consumes metadata, a write must not push pool allocated past pool size even partway, and delete must check dependent snapshots before applying — with status set to blocked for any failed op so applied[] aligns one-to-one with operations[]."
+solution_explanation = "Step through operations updating an in-memory volume table while checking each op against its specific failure modes, never partially applying writes; snapshots clone provisioned and zero allocated and do not affect overcommit; deletions verify no dependents; finally emit applied[] one-per-input-op with the right status and roll up final pool totals."
+verification_explanation = "Pytest covers the output shape, a trivial create, the block policy refusing an over-provisioning create, the allow policy applying it, a snapshot copying provisioned with allocated zero, a snapshot of a snapshot being rejected, a write below cap succeeding, a write that would overflow pool.size_pe being blocked entirely, a delete being blocked when a dependent snapshot exists, a delete succeeding once the snapshot is gone, duplicate name detection on create, and final-state sorting and pool totals."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

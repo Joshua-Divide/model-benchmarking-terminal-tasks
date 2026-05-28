@@ -1,0 +1,28 @@
+# harbor-task finite-element-boundary-applier
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "scientific-computing"
+tags = ["python", "finite-element", "linear-systems", "json", "bugfix"]
+difficulty_explanation = "The task combines target expansion across node sets, duplicate and conflicting boundary detection, load accumulation, and simultaneous nonzero Dirichlet elimination. Incremental row-zeroing or ignoring the original stiffness columns yields symmetric-looking but numerically wrong systems."
+solution_explanation = "Validate the finite-element model, construct DOF order, expand every load and boundary target, accumulate original loads, collapse compatible Dirichlet prescriptions, adjust the RHS using the original stiffness matrix for all prescribed DOFs at once, then zero rows/columns and emit deterministic sorted records."
+verification_explanation = "The verifier uses black-box CLI calls with system-wide Python to check node-set expansion, nonzero RHS correction, symmetry preservation, duplicate matching prescriptions, conflict errors, unknown references, bad matrix shapes, load accumulation, all-DOF constraints, and deterministic output ordering."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

@@ -1,0 +1,28 @@
+# harbor-task units-dimensional-normalizer
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "scientific-computing"
+tags = ["python", "units", "dimensional-analysis", "parser", "json", "bugfix"]
+difficulty_explanation = "The task requires a real expression parser for products, divisions, powers, parentheses, SI prefixes, derived units, affine temperature rejection, and canonical dimensional vectors; string replacement or flat splitting fails many cases."
+solution_explanation = "Tokenize unit expressions, recursively parse product/division/power groups, expand base and derived units through a catalog with SI scale factors, combine dimension exponents, and normalize numeric values into base SI units."
+verification_explanation = "The system-wide pytest verifier checks schema, derived units, prefixes, powers, parentheses, division associativity, dimension equality, value conversion, dimensionless expressions, invalid syntax, affine temperature errors, unknown units, and stable record ordering."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

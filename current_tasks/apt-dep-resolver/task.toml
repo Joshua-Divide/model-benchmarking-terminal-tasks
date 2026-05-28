@@ -1,0 +1,28 @@
+# harbor-task apt-dep-resolver
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "package-management"
+tags = ["python", "apt", "dependency-resolution", "backtracking", "json", "bugfix"]
+difficulty_explanation = "Resolution requires backtracking across multiple candidate versions per name with versioned constraints that mix dotted integer comparison and inequality operators, virtual provides that satisfy bare names but not versioned constraints, and an exclusion check that must compare against both conflicts and breaks across the tentative plan as it grows."
+solution_explanation = "Index packages newest-first, then recursively explore install requests via depth-first backtracking: for each target name try candidates in descending order, verify no conflict or breaks against the tentative plan, recurse on each depend constraint resolving against tentative-or-installed-or-candidate, and on full success commit; on dead-end backtrack to the next candidate or emit unsatisfiable_dependency."
+verification_explanation = "Pytest covers the output shape, a single package install, a depend with version constraint forcing the newer candidate, conflict preventing a selection from succeeding, virtual provides satisfying a bare-name dependency, newest version winning by default, a circular depends resolving without infinite loops, an unsatisfiable constraint emitting the right error, package_not_found for unknown install targets, and topological ordering in the output plan."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

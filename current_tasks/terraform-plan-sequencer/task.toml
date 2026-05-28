@@ -1,0 +1,28 @@
+# harbor-task terraform-plan-sequencer
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "infrastructure"
+tags = ["python", "terraform", "dag", "topological-sort", "json", "bugfix"]
+difficulty_explanation = "The wave scheduler must compose three different edge sets in the same graph: forward dependency for create/update, reversed dependency for delete, and intra-resource ordering for replace operations whose direction depends on create_before_destroy — plus a transitive triggers_replace cascade that runs to fixed point before scheduling begins."
+solution_explanation = "Validate addresses and dependencies first, then iteratively cascade replace actions via triggers_replace until a fixed point, decompose replaces into ordered create+delete pairs, detect cycles on the union of depends_on and references, build a per-op precedence graph that reverses edges for deletes and respects create_before_destroy for the two halves of a replace, and finally run Kahn waves emitting each level sorted by (address, op)."
+verification_explanation = "Pytest covers schema shape, single trivial create, two-resource forward dependency, parallel waves for independent resources, replace with create_before_destroy true and false (different ordering), transitive triggers_replace cascade and its cascaded_replaces output, cycle detection (steps empty, error emitted), unknown_dependency detection, duplicate_address detection, no-op filtering, and reversed delete ordering."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

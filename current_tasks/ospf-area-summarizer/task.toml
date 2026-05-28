@@ -1,0 +1,28 @@
+# harbor-task ospf-area-summarizer
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "networking"
+tags = ["python", "ospf", "routing", "cidr", "json", "bugfix"]
+difficulty_explanation = "Summarization requires CIDR-containment math to decide which intra-area routes a summary subsumes, the resulting summary fights against the original intra-area route in the global selection (where intra-area always wins despite higher cost), and the validation pass must catch both isolated non-backbone areas and ABRs that aren't actually members of the area they claim to summarize."
+solution_explanation = "Validate the topology (backbone exists, every non-backbone area has at least one router into the backbone, every summary ABR is a real ABR for that area), apply each summary by marking covered intra-area routes and emitting one synthesized summary route into the backbone, then collapse per-prefix candidates with type preference (intra=1, summary=2, external=3), then cost, then via_router."
+verification_explanation = "Pytest covers the schema, a single intra-area route flowing through, a summary collapsing two /24s into one /22, intra-area winning over a covering summary on type preference, intra-area winning over an external route at higher cost, cost tiebreak within the same type, non_backbone_isolated triggered by an area with no ABR into the backbone, summary metric being independent of the underlying route costs, an external route not being subsumed by a routing summary, and the lex-ascending prefix ordering of the routing table."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

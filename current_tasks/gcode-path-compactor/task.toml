@@ -1,0 +1,28 @@
+# harbor-task gcode-path-compactor
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "manufacturing"
+tags = ["python", "gcode", "cnc", "geometry", "json", "bugfix"]
+difficulty_explanation = "Lines carry modal state across rows so absent axes inherit prior values, collinearity must be computed against the *combined* direction during greedy merging (not just adjacent pairs), arc validation hinges on a relative IJ center matching distance to the destination, and merges may not cross non-G1 boundaries or differing feedrates."
+solution_explanation = "Parse each line into a tokenized op-and-args dict, walk the input updating the modal state to resolve absent axes, validate arc geometry by comparing distance-to-center at start and end, then in a second pass greedily merge runs of compatible G1 moves whose direction angle stays within tolerance, emitting canonicalized lines with arguments in fixed XYZIJF order."
+verification_explanation = "Pytest covers the schema, single G0 pass-through, two-segment collinear merge, two-segment non-collinear preservation, three-segment greedy chain collapse to one move, modal state propagation, arc radius validation success and failure, unsupported G-code error, invalid line error, missing modal state error, moves_merged count, arcs_validated count, and the canonical output formatting."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

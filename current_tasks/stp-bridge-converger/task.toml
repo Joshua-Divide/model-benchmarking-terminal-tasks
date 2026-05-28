@@ -1,0 +1,28 @@
+# harbor-task stp-bridge-converger
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "networking"
+tags = ["python", "networking", "stp", "graph", "json", "bugfix"]
+difficulty_explanation = "The 802.1D root-port and designated-port elections require multi-level tiebreakers (sender bridge id, sender port id, own port id) that order in a way that contradicts every naive shortest-path implementation; a Dijkstra that ignores those tiebreakers, or attributes link cost to the wrong side, produces believable-but-wrong port roles."
+solution_explanation = "The correct approach finds the lowest Bridge ID as root, runs a relaxation that respects the BPDU comparison (root-path-cost, sender-bridge-id, sender-port-id, own-port-id), then walks each link to elect a designated end with its own four-tier tiebreaker, finally classifying every port as root/designated/blocked or disabled when not on any link."
+verification_explanation = "Pytest exercises a single-bridge baseline, root election, the receiving-side cost rule, sender-bridge-id tiebreak, sender-port-id tiebreak, own-port-id tiebreak, blocked-port emission, disabled-port emission for unlinked ports, ordering, and rejection of duplicate links and self-links via exit status 2."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

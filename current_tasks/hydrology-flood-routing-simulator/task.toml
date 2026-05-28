@@ -1,0 +1,28 @@
+# harbor-task hydrology-flood-routing-simulator
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "scientific-computing"
+tags = ["python", "hydrology", "routing", "muskingum", "json", "bugfix"]
+difficulty_explanation = "The simulator must validate a directed acyclic river network, compute stable Muskingum coefficients, route reaches in same-timestep topological order through chains and confluences, handle initial outflows, and report deterministic rounded hydrographs and peaks. A per-reach or per-node shortcut misses chained routing behavior."
+solution_explanation = "Validate the schema and network, topologically order nodes and reaches, precompute Muskingum coefficients, iterate timesteps by starting with external inflows and adding routed outflows downstream in order, then emit node/reach hydrographs, coefficients, terminal nodes, and earliest peak records."
+verification_explanation = "The verifier uses system-wide Python and black-box CLI tests for coefficient values, single reach attenuation, confluence summing, same-timestep chained routing, initial outflow, default zero inflows, peak tie behavior, unknown nodes, hydrograph length errors, stability validation, and cycle detection."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

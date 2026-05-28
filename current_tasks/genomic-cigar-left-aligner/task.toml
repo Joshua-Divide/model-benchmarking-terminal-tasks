@@ -1,0 +1,28 @@
+# harbor-task genomic-cigar-left-aligner
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "bioinformatics"
+tags = ["python", "genomics", "cigar", "variant-normalization", "json", "bugfix"]
+difficulty_explanation = "The task requires parsing CIGAR operations, validating read/reference consistency, deriving a single indel from an alignment, rotating inserted or deleted sequence through tandem repeats, preserving unchanged flanks, and reporting structured per-record errors."
+solution_explanation = "Parse M/I/D CIGAR strings, replay them against the reference and read to identify exactly one contiguous insertion or deletion, then left-align by rotating the indel while the preceding reference base permits an equivalent haplotype before emitting normalized variant fields."
+verification_explanation = "The system-wide pytest verifier checks schema, insertion and deletion left alignment in homopolymers and repeats, no-op already-left cases, read mismatch errors, malformed CIGAR errors, multiple-indel rejection, clipping rejection, boundary behavior, stable ordering, and output CIGAR/reference/alternate fields."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

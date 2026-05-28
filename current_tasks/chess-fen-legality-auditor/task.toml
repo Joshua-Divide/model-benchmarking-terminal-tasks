@@ -1,0 +1,28 @@
+# harbor-task chess-fen-legality-auditor
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "game-rules"
+tags = ["python", "chess", "fen", "legality", "json", "bugfix"]
+difficulty_explanation = "The task combines strict FEN parsing with chess-specific constraints: king counts and adjacency, attack generation, impossible check state, castling-right consistency, en-passant plausibility, pawn placement, and orthodox material inventories."
+solution_explanation = "Parse all FEN fields, expand the board, derive piece locations and attacks, then add structured errors for malformed fields and illegal positions while still returning an audit object for every valid input record."
+verification_explanation = "The system-wide pytest verifier checks schema, legal start position, malformed boards, missing kings, adjacent kings, pawn rank errors, castling rights without pieces, en-passant rank and pawn support, opponent-in-check state, material overages, invalid side fields, and stable audit ordering."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

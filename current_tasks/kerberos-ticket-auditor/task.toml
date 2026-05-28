@@ -1,0 +1,28 @@
+# harbor-task kerberos-ticket-auditor
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "security"
+tags = ["python", "kerberos", "authentication", "json", "bugfix"]
+difficulty_explanation = "Each ticket can fail any of thirteen rules with strict priority — including S4U2Self/Proxy delegation chains where the proxy ticket must reference a self ticket by id, match its client, and preserve the forwardable flag, and a cross-ticket PAC SID consistency check that compares against the first-seen ticket per client."
+solution_explanation = "Walk tickets in input order, evaluating the rule list with early exit on the first hit; for S4U2 chains, look up the referenced evidence ticket by id in a precomputed index and check its kind, client, and forwardable flag; track a per-client baseline pac_sids set built from the first ticket seen for that client and compare every subsequent ticket against it."
+verification_explanation = "Pytest covers the top-level keys, plain-TGT happiness, clock_skew window edges, lifetime cap, renew window inversion, unsupported enctype rejection, TGT server malformed against the client realm, both S4U2Self misuses (not forwardable, delegated_for mismatch), the three S4U2Proxy failure modes (no evidence, wrong evidence kind, evidence client mismatch), and PAC sid mismatch across two tickets of the same client."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

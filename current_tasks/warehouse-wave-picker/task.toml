@@ -1,0 +1,28 @@
+# harbor-task warehouse-wave-picker
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "operations-research"
+tags = ["python", "warehouse", "optimization", "scheduling", "bugfix"]
+difficulty_explanation = "The picker must solve a constrained assignment problem rather than greedily filling one picker at a time: zones, unit capacity, line limits, deadlines, priorities, and deterministic tie-breaks interact across shared orders."
+solution_explanation = "Validate order and picker records, compute deterministic order scores, then run an exhaustive branch-and-bound style search over feasible picker assignments for the small verifier instances and emit waves plus unassigned reasons."
+verification_explanation = "Pytest uses the system-wide Python CLI and covers zone eligibility, unit and line capacities, exact global optimum versus greedy traps, deadline urgency scoring, tie-break determinism, unassigned reason classification, empty waves suppression, malformed input, and output summary consistency."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

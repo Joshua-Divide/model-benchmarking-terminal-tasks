@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.logs/
+
+# Local source artifacts that are not part of the public benchmark repo.
+current_tasks.zip
+current_tasks/Archive.zip
+ledger_reversal_reconcile/
+ledger_reversal_reconcile.zip
+successful_tasks/

@@ -1,0 +1,28 @@
+# harbor-task clinical-protocol-dependency-checker
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "clinical-operations"
+tags = ["python", "clinical", "graph", "json", "bugfix"]
+difficulty_explanation = "This task requires implementing interacting domain rules, deterministic structured output, invalid-state reporting, and edge cases where plausible partial fixes produce believable but wrong results. The hidden-style tests exercise order dependence, invalid data, and nontrivial state propagation rather than simple fixture matching."
+solution_explanation = "The intended solution parses the documented JSON schema, applies the domain algorithm generically, emits deterministic items and summary fields, and records structured errors without relying on fixture-specific constants."
+verification_explanation = "Pytest drives the documented CLI/module contract, checks malformed invocation behavior, validates the exact JSON schema, and compares at least nine independent domain scenarios against a generalized oracle. The verifier runs pytest with the system-wide Python interpreter installed in the task image."
+expert_time_estimate_hours = 5
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 5
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

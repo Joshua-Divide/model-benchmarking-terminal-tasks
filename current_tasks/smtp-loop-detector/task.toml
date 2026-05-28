@@ -1,0 +1,28 @@
+# harbor-task smtp-loop-detector
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "email"
+tags = ["python", "smtp", "email", "loop-detection", "json", "bugfix"]
+difficulty_explanation = "Six independent failure modes must be ordered by priority, and alias expansion is a graph walk that has to detect cycles even when intermediate nodes lead through multiple terminal addresses, while the chain integrity check requires verifying each hop's from_host matches the previous hop's by host."
+solution_explanation = "Walk each message applying the six checks in order with early exit on the first hit; for cycle-safe alias expansion, DFS through aliases tracking visited nodes per traversal and reporting alias_cycle on revisit, otherwise emit the sorted terminal addresses; record duplicate message ids without dropping subsequent messages."
+verification_explanation = "Pytest covers the schema, an unproblematic delivery getting ok, a host appearing twice triggering host_loop, hop_limit_exceeded at the boundary, self_relay where by equals from_host, chain_break where step i's from_host doesn't match step i-1's by, unknown_mx for an unknown recipient domain, alias_cycle for a self-referencing alias, alias expansion through two levels yielding sorted terminals, duplicate_message_id flagging, and verdicts sorted by id."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

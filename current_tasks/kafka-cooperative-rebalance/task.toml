@@ -1,0 +1,28 @@
+# harbor-task kafka-cooperative-rebalance
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "distributed-systems"
+tags = ["python", "kafka", "rebalance", "consumer-group", "json", "bugfix"]
+difficulty_explanation = "Target assignment must be computed per-topic with leftover partitions distributed deterministically by id ordering, then composed with sticky retention that distinguishes between retained vs newly granted partitions — and the protocol switch between cooperative-sticky (two-phase, new partitions deferred to pending_assignment) and eager (revoke-all then assign) interacts non-obviously with the per-(topic,partition) target table."
+solution_explanation = "Validate inputs and emit errors for unknown topics, duplicate consumers, partition_owned_twice, and unknown protocols; compute a stable per-(topic,partition) target by floor-share plus id-ordered leftover distribution; classify each previously owned partition as retain or revoke against the target; then branch on protocol — cooperative-sticky places only retained partitions into next_owned and pushes all other targets into pending_assignment, while eager revokes everything and writes the full target as next_owned."
+verification_explanation = "Pytest covers the schema shape, generation increment, single-consumer trivial case, fresh-joiner cooperative deferral, eager full-revoke-then-assign, no-subscribers topic going to unassigned, the floor/ceil split with id-ordered leftovers, ownership-twice detection, ordering invariants across assignments and within next_owned/revoked, and the unknown-protocol error path."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

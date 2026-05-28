@@ -1,0 +1,28 @@
+# harbor-task graphql-query-cost-meter
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "api-platform"
+tags = ["python", "graphql", "cost-analysis", "json", "bugfix"]
+difficulty_explanation = "The cost formula multiplies along the list-nesting path, fragments must be inlined while detecting cycles, depth cap must stop recursion at the right point, and traversal order has to be preserved across mixed field/fragment selections; a naive implementation that sums costs without propagating the enclosing multiplier will be off by orders of magnitude."
+solution_explanation = "The intended solution traverses the selection tree recursively while threading an enclosing multiplier and a parent type, expanding fragments inline with cycle detection, validating list multipliers from args, and emitting a per-field cost record at the same step as accumulating the total. Errors short-circuit recursion at the point of failure but preserve traversal order."
+verification_explanation = "Pytest covers the schema, a scalar leaf, nested objects, single and nested list multiplication, alias path naming, fragment expansion, fragment cycles, unknown fields, missing multipliers, depth cap enforcement, and fragment-type mismatches. The verifier runs pytest with the system-wide Python interpreter installed in the task image."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240

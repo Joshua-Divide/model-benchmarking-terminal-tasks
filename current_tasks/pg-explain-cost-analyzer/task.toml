@@ -1,0 +1,28 @@
+# harbor-task pg-explain-cost-analyzer
+[metadata]
+author_name = "frostivy"
+author_email = "unknown"
+difficulty = "expert"
+category = "database"
+tags = ["python", "postgres", "explain", "performance", "json", "bugfix"]
+difficulty_explanation = "Each node's true self-cost is its declared Total Cost minus the cumulative cost of its children, but parallel-aware nodes have to be divided across leader plus workers — and the hot-node threshold compares against an adjusted subtree total that itself depends on those per-node adjustments, so a naive sum-of-totals is wrong."
+solution_explanation = "Recursively walk the plan tree once to compute self_cost (declared total minus children's totals, divided by leader-plus-workers when parallel-aware), accumulate subtree_total_adjusted, and detect blowup nodes by actual/planned ratio in the same pass; afterwards compute share_pct against the root's subtree total and emit blowups and hot_nodes sorted by descending magnitude with path tiebreak."
+verification_explanation = "Pytest covers the schema shape, leaf-only plans, two-level self_cost subtraction, max_depth from a deep tree, row blowup threshold at and just above the factor, parallel adjustment dividing self_cost by workers+1, hot_nodes share_pct vs the adjusted root, negative_cost error emission, child_exceeds_parent_total emission, and the ordering rules across blowups and hot_nodes."
+expert_time_estimate_hours = 4
+human_solve_time = "4+ hours"
+requires_internet = false
+repo_type = "python"
+task_type = "bugfix"
+verifier_runtime_sec = 3
+
+[verifier]
+timeout_sec = 3000
+
+[agent]
+timeout_sec = 3600
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 1
+memory_mb = 4096
+storage_mb = 10240
